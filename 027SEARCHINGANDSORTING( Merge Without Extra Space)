@@ -1,0 +1,30 @@
+//Given two sorted arrays a[] and b[] of size n and m respectively, the task is to merge them in sorted order without using any extra space.
+//Modify a[] so that it contains the first n elements and modify b[] so that it contains the last m elements.
+
+void mergeArrays(int a[], int n, int b[], int m) {
+    int gap = (n + m + 1) / 2;
+
+    while (gap > 0) {
+        int i = 0;
+        int j = gap;
+
+        while (j < n + m) {
+            int *x = (i < n) ? &a[i] : &b[i - n];
+            int *y = (j < n) ? &a[j] : &b[j - n];
+
+            if (*x > *y) {
+                int temp = *x;
+                *x = *y;
+                *y = temp;
+            }
+
+            i++;
+            j++;
+        }
+
+        if (gap == 1)
+            break;
+
+        gap = (gap + 1) / 2;
+    }
+}
